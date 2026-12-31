@@ -1,6 +1,4 @@
 <script lang='ts'>
-import { onMount } from "svelte";
-
 import AllPosts from "$lib/components/AllPosts.svelte";
 import BlogCard from "$lib/components/BlogCard.svelte";
 import Footer from "$lib/components/Footer.svelte";
@@ -47,7 +45,7 @@ const { data }: PageProps = $props();
 
 <svelte:head>
   <title>Byron Sharman</title>
-  <meta name="description" content="Hello! I'm a computer science student at the Colorado School of Mines. Welcome to my website and blog." />
+  <meta name="description" content="This is Byron Sharman's website and blog." />
 </svelte:head>
 
 <!-- At the time of writing, it doesn't seem like there's a JavaScript-free way
@@ -80,9 +78,9 @@ doesn't show through. -->
           <div class="max-w-[500px]">
             <h1 class="font-semibold text-4xl text-fg-primary dark:text-fg-primary-dark tracking-tight">Byron Sharman</h1>
             <p class="my-std lg:text-lg text-fg-secondary dark:text-fg-secondary-dark">
-              I'm Byron, a computer science student at Colorado School of Mines. I
-              like to make things, learn technologies, and explore the world, both
-              physically and conceptually.
+              I'm Byron. I like music, computers, food, and a lot of other
+              stuff. I used to have a statement here summarizing my identity,
+              but these days, I am not quite sure what it is…
             </p>
 
             <ul class="my-std flex flex-row space-x-[20px]">
