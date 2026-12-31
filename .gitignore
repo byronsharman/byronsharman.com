@@ -16,3 +16,5 @@ static/blog.xml
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+.direnv
