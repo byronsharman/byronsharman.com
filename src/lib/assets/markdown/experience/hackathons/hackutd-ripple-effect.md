@@ -3,8 +3,8 @@ startDate: 2024-11-16
 endDate: 2024-11-17
 parenthetical: 'HackUTD: Ripple Effect'
 languages:
-- Go
-- Svelte
+  - Go
+  - Svelte
 name: Spontani
 type: project
 url: /blog/hackutd-ripple-effect

@@ -3,9 +3,9 @@ startDate: 2024-02-09
 endDate: 2024-02-11
 parenthetical: Blasterhacks 2024
 languages:
-- Svelte
-- Typescript
-- Go
+  - Svelte
+  - Typescript
+  - Go
 name: StandUp
 type: project
 url: /blog/blasterhacks-2024

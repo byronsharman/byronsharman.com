@@ -1,19 +1,22 @@
 ---
 type: employment
-# languages:
-#   - TypeScript
-#   - YAML
 name: The Trade Desk
 parenthetical: Software Engineer Intern
 startDate: 2026-05-01
 endDate: 2026-08-01
 url: https://www.thetradedesk.com/
 ---
-At The Trade Desk, I'm building an extension to Backstage, our software
-catalog, that automatically generates services from workloads across our
-Kubernetes clusters. This means integrating the API of an in-house Kubernetes
-tool with an open-source project.
+At The Trade Desk, I built an extension to [Backstage] (a dashboard for service
+catalogs, documentation, etc.) to automatically discover and ingest internal
+microservices by scanning Kubernetes objects. This involved writing an API
+integration for an internal Kubernetes tool.
 
-I should probably write something fancy here full of keywords and SEO slop.
-Until then, you can infer what my soft and hard skills are by [reading my
-blog](/blog).
+The context engineering team wrote a tool that integrated with Backstage, so my
+project will be used to provide agents valuable information, especially when
+diagnosing issues. This should help reduce incident response times.
+
+I also worked on the DX of our Backstage repo, doing things like slashing CI/CD
+job times in half, leading debugging efforts when our deployment stack broke,
+and upgrading gnarly npm dependency cobwebs.
+
+[backstage]: https://backstage.io/

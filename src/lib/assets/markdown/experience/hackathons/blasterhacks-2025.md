@@ -2,7 +2,7 @@
 startDate: 2025-03-28
 endDate: 2025-03-30
 languages:
-- Go
+  - Go
 name: Pear
 parenthetical: Blasterhacks 2025
 type: project

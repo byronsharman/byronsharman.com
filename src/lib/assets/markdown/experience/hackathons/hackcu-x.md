@@ -3,8 +3,8 @@ startDate: 2024-03-02
 endDate: 2024-03-03
 parenthetical: HackCU X
 languages:
-- Typescript React
-- Python
+  - Typescript React
+  - Python
 name: Multinotes
 type: project
 url: /blog/hackcu-x
