@@ -15,8 +15,8 @@ export function dateRangeFormat(
   const endDateStr =
     endDate === "ongoing" ? "present" : formatMonthYear(endDate);
   return endDate instanceof Date &&
-    endDate.getFullYear() === startDate.getFullYear() &&
-    endDate.getMonth() === startDate.getMonth()
+    endDate.getUTCFullYear() === startDate.getUTCFullYear() &&
+    endDate.getUTCMonth() === startDate.getUTCMonth()
     ? endDateStr
     : `${formatMonthYear(startDate)} – ${endDateStr}`;
 }
