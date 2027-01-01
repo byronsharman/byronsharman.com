@@ -2,14 +2,14 @@
 import BackToHome from "$lib/components/BackToHome.svelte";
 import Footer from "$lib/components/Footer.svelte";
 import Experience from "$lib/components/Experience.svelte";
-import { formatMonthYear } from "$lib/dateFormat";
+import { dateRangeFormat } from "$lib/dateFormat";
 import type { PageProps } from "./$types";
 
 let { data }: PageProps = $props();
 
 const experienceOverview = $derived(
   data.experiences
-    .map((exp) => `${exp.name}, ${formatMonthYear(exp.date)}`)
+    .map((exp) => `${exp.name}, ${dateRangeFormat(exp.startDate, exp.endDate)}`)
     .join("; "),
 );
 const descriptionTag = $derived(
@@ -28,10 +28,24 @@ const descriptionTag = $derived(
   <h1 class="font-semibold text-4xl text-fg-primary dark:text-fg-primary-dark">Experience</h1>
 </header>
 
-<main class="space-y-16 mt-16">
-  {#each data.experiences as experience}
-    <Experience {experience} />
-  {/each}
+<main class="mt-16">
+  <section class="my-16">
+    <h2 class="mb-8 font-semibold text-3xl text-fg-primary dark:text-fg-primary-dark">Work</h2>
+    <ol class="space-y-12">
+      {#each data.experiences.filter(p => p.type === "employment") as experience}
+        <Experience {experience} />
+      {/each}
+    </ol>
+  </section>
+
+  <section class="my-16">
+    <h2 class="mb-8 font-semibold text-3xl text-fg-primary dark:text-fg-primary-dark">Projects</h2>
+    <ol class="space-y-12">
+      {#each data.experiences.filter(p => p.type === "project") as experience}
+        <Experience {experience} />
+      {/each}
+    </ol>
+  </section>
 </main>
 
 <Footer classList="mt-12" />

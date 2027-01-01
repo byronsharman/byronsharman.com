@@ -19,6 +19,7 @@
     "@types/node": "^24.0.14",
     "gray-matter": "^4.0.3",
     "svelte": "^5.46.4",
+    "svelte-check": "^4.8.2",
     "tailwindcss": "^4.1.11",
     "tslib": "^2.8.1",
     "typescript": "^5.8.3",

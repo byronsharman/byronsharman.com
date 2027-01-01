@@ -1,11 +1,14 @@
 ---
+startDate: 2024-02-09
+endDate: 2024-02-11
 parenthetical: Blasterhacks 2024
 languages:
 - Svelte
 - Typescript
 - Go
 name: StandUp
-type: blog
+type: project
+url: /blog/blasterhacks-2024
 ---
 StandUp is an app that encourages office workers to take brief exercise breaks
 by allowing them to post a picture of their workout afterward. It marked my

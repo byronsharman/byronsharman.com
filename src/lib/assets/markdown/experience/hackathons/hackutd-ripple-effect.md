@@ -1,10 +1,13 @@
 ---
+startDate: 2024-11-16
+endDate: 2024-11-17
 parenthetical: 'HackUTD: Ripple Effect'
 languages:
 - Go
 - Svelte
 name: Spontani
-type: blog
+type: project
+url: /blog/hackutd-ripple-effect
 ---
 Spontani is a web app for sharing nearby destinations, ideal for the
 spontaneous adventurer. Users can share destinations and upload pictures of

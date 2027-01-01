@@ -1,13 +1,12 @@
 ---
-languages:
-  - TypeScript
-  - YAML
+type: employment
+# languages:
+#   - TypeScript
+#   - YAML
 name: The Trade Desk
 parenthetical: Software Engineer Intern
-type: employment
-date: 2026-08-01
-ongoing: false
 startDate: 2026-05-01
+endDate: 2026-08-01
 url: https://www.thetradedesk.com/
 ---
 At The Trade Desk, I'm building an extension to Backstage, our software

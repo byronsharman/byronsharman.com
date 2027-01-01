@@ -1,38 +1,16 @@
 import * as zod from "zod";
 
-const common = {
-  date: zod.instanceof(Date).optional(),
-  ongoing: zod.boolean().optional(),
-  parenthetical: zod.string().optional(),
-  published: zod.optional(zod.boolean()),
-  startDate: zod.instanceof(Date).optional(),
-};
-
-const notGitHub = {
-  languages: zod.array(zod.string().nonempty()),
+export const ExperienceSchema = zod.object({
+  // required
+  type: zod.enum(["project", "employment"]),
   name: zod.string(),
-};
-
-const employment = {
-  date: zod.instanceof(Date),
+  endDate: zod.xor([zod.instanceof(Date), zod.literal("ongoing")]),
   startDate: zod.instanceof(Date),
-  url: zod.url().optional(),
-};
 
-export const ExperienceSchema = zod.discriminatedUnion("type", [
-  zod.strictObject({
-    ...common,
-    type: zod.literal("github"),
-  }),
-  zod.strictObject({
-    ...common,
-    ...notGitHub,
-    type: zod.literal("blog"),
-  }),
-  zod.strictObject({
-    ...common,
-    ...notGitHub,
-    ...employment,
-    type: zod.literal("employment"),
-  }),
-]);
+  // optional
+  parenthetical: zod.string().optional(),
+  published: zod.boolean().optional(),
+  languages: zod.array(zod.string().nonempty()).optional(),
+  // the zod.url() builtin is too strict because we want to allow relative URLs
+  url: zod.string().optional(),
+});

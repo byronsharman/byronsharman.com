@@ -1,10 +1,12 @@
 ---
-date: 2025-03-30
+startDate: 2025-03-28
+endDate: 2025-03-30
 languages:
 - Go
 name: Pear
 parenthetical: Blasterhacks 2025
-type: blog
+type: project
+url: /blog/blasterhacks-2025
 ---
 Pear allows multiple people to simultaneously access and use a terminal in real
 time. Users are connected via [libp2p](https://libp2p.io/); since stdin and

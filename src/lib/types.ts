@@ -28,10 +28,10 @@ export type RenderBlog = BaseBlog & {
 // properties needed to draw an experience that should override properties in
 // zod.infer<typeof ExperienceSchema>
 type RenderExperience = {
-  date: Date;
-  ongoing: boolean;
+  startDate: Date;
+  endDate: Date | "ongoing";
   description: string;
-  languages: string[];
+  languages?: string[];
   name: string;
   url?: string;
 };

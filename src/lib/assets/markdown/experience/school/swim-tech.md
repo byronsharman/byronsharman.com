@@ -4,9 +4,9 @@ languages:
   - Terraform/HCL
 name: Swim Tech, LLC
 parenthetical: CSCI370
-type: employment
-date: 2025-06-01
+type: project
 startDate: 2025-05-01
+endDate: 2025-06-01
 url: https://swimtechsport.com/
 ---
 I spent the summer of 2025 working with two other students to build a voice categorization tool for Swim Tech, a swimming instruction company based in Colorado. Our project was essentially a microservice that converts voice recordings to text, recognizes names, and matches them to student records. During this time, I

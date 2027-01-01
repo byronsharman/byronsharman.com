@@ -1,18 +1,13 @@
 <script lang='ts'>
-import { formatMonthYear } from "$lib/dateFormat";
+import { dateRangeFormat } from "$lib/dateFormat";
 import type { Experience } from "$lib/types.ts";
 
 let { experience }: { experience: Experience } = $props();
-const date = $derived(
-  experience.ongoing ? "present" : formatMonthYear(experience.date),
-);
-let startDate = $derived(
-  experience.startDate === undefined
-    ? undefined
-    : formatMonthYear(experience.startDate),
-);
 const dateStr = $derived(
-  startDate === undefined ? date : `${startDate} – ${date}`,
+  dateRangeFormat(experience.startDate, experience.endDate),
+);
+const urlInParenthetical: boolean = $derived(
+  !!experience.url?.startsWith("/blog/"),
 );
 </script>
 
@@ -20,7 +15,7 @@ const dateStr = $derived(
   <header class="flex flex-col sm:flex-row justify-between mb-2 sm:mb-0">
     <div class="flex flex-row divide-x divide-fg-tertiary dark:divide-fg-tertiary-dark">
       <h2 class="card-heading pe-std">
-        {#if experience.type !== "blog" && experience.url !== undefined}
+        {#if !urlInParenthetical}
             <a href={experience.url} class="underline">{experience.name}</a>
         {:else}
           {experience.name}
@@ -28,7 +23,7 @@ const dateStr = $derived(
       </h2>
       {#if experience.parenthetical !== undefined}
         <h3 class="ps-std text-lg text-fg-secondary dark:text-fg-secondary-dark">
-          {#if experience.type === "blog" && experience.url !== undefined}
+          {#if urlInParenthetical}
             <a href={experience.url} class="underline">{experience.parenthetical}</a>
           {:else}
             {experience.parenthetical}
@@ -38,6 +33,8 @@ const dateStr = $derived(
     </div>
     <p class="text-base text-fg-primary dark:text-fg-primary-dark">{dateStr}</p>
   </header>
-  <p class="text-sm text-fg-tertiary dark:text-fg-tertiary-dark mb-std">{experience.languages.join(', ')}</p>
+  {#if experience.languages !== undefined && experience.languages.length > 0}
+    <p class="text-sm text-fg-tertiary dark:text-fg-tertiary-dark mb-std">{experience.languages.join(', ')}</p>
+  {/if}
   <div class="prose dark:prose-invert text-base/6 max-w-max">{@html experience.description}</div>
 </article>
