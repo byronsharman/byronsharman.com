@@ -33,7 +33,9 @@ const descriptionTag = $derived(
     <h2 class="mb-8 font-semibold text-3xl text-fg-primary dark:text-fg-primary-dark">Work</h2>
     <ol class="space-y-12">
       {#each data.experiences.filter(p => p.type === "employment") as experience}
-        <Experience {experience} />
+        <li>
+          <Experience {experience} />
+        </li>
       {/each}
     </ol>
   </section>

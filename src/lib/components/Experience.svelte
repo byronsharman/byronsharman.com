@@ -14,21 +14,21 @@ const urlInParenthetical: boolean = $derived(
 <article>
   <header class="flex flex-col sm:flex-row justify-between mb-2 sm:mb-0">
     <div class="flex flex-row divide-x divide-fg-tertiary dark:divide-fg-tertiary-dark">
-      <h2 class="card-heading pe-std">
-        {#if !urlInParenthetical}
+      <h3 class="card-heading pe-std">
+        {#if experience.url !== undefined && !urlInParenthetical}
             <a href={experience.url} class="underline">{experience.name}</a>
         {:else}
           {experience.name}
         {/if}
-      </h2>
+      </h3>
       {#if experience.parenthetical !== undefined}
-        <h3 class="ps-std text-lg text-fg-secondary dark:text-fg-secondary-dark">
+        <p class="ps-std text-lg text-fg-secondary dark:text-fg-secondary-dark">
           {#if urlInParenthetical}
             <a href={experience.url} class="underline">{experience.parenthetical}</a>
           {:else}
             {experience.parenthetical}
           {/if}
-        </h3>
+        </p>
       {/if}
     </div>
     <p class="text-base text-fg-primary dark:text-fg-primary-dark">{dateStr}</p>

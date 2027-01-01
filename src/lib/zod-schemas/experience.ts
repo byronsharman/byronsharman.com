@@ -1,6 +1,6 @@
 import * as zod from "zod";
 
-export const ExperienceSchema = zod.object({
+export const ExperienceSchema = zod.strictObject({
   // required
   type: zod.enum(["project", "employment"]),
   name: zod.string(),
